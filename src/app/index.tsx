@@ -1,5 +1,5 @@
-import { Text, View } from "react-native";
-
+import { View } from "react-native";
+import { MatchRow } from "../components/MatchRow";
 const matches = [
   { id: 1, league: "PL", home: "Arsenal", away: "Chelsea" },
   { id: 2, league: "PD", home: "Barcelona", away: "Sevilla" },
@@ -8,9 +8,9 @@ const matches = [
 
 export default function Index() {
   return (
-    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+    <View style={{ flex: 1, justifyContent: "center" }}>
       {matches.filter((match) => match.league === "PL").map((match) => (
-        <Text key={match.id}>{match.home} vs {match.away}</Text>
+        <MatchRow key={match.id} home={match.home} away={match.away} />
       ))}
     </View>
   );
