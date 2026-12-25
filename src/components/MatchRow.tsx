@@ -3,13 +3,15 @@ import { StyleSheet, Text, View } from "react-native";
 type MatchRowProps = {
   home: string;
   away: string;
+  homeScore?: number | null;
+  awayScore?: number | null;
 };
 
-export function MatchRow({ home, away }: MatchRowProps) {
+export function MatchRow({ home, away, homeScore, awayScore }: MatchRowProps) {
   return (
     <View style={styles.row}>
       <Text style={styles.home}>{home}</Text>
-      <Text style={styles.middle}>vs</Text>
+      <Text style={styles.middle}>{homeScore != null ? `${homeScore} - ${awayScore}` : "vs"}</Text>
       <Text style={styles.away}>{away}</Text>
     </View>
   );
